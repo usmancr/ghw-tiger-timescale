@@ -24,3 +24,24 @@ python csv_to_sql.py ticks.csv sql/04_crypto_ticks_insert.sql   # CSV -> INSERT 
 ```
 Run the SQL files with `psql "$TIGER_DB_URL" -f sql/01_hypertable_iot.sql` (then 02, 03, 05) or paste them into the
 Tiger Cloud console SQL editor.
+
+## 4. Tiger CLI + MCP
+
+Installed [Tiger CLI](https://github.com/timescale/tiger-cli) v0.30.0 and authenticated to Tiger Cloud project `i4gimcfnbq` with client API keys (keys are not stored in this repo). Configured the Tiger MCP server for Cursor.
+
+```bash
+curl -fsSL https://cli.tigerdata.com | sh
+export PATH="$HOME/.local/bin:$PATH"
+
+# Load client credentials from a private local env file (not committed)
+#   TIGER_PUBLIC_KEY, TIGER_SECRET_KEY, TIGER_PROJECT_ID
+tiger auth login --public-key "$TIGER_PUBLIC_KEY" --secret-key "$TIGER_SECRET_KEY" --project-id "$TIGER_PROJECT_ID"
+tiger auth status
+tiger service list          # db-94614 / cxqg7ifspq, READY, us-east-1
+
+tiger mcp install cursor    # writes ~/.cursor/mcp.json
+tiger mcp list              # lists MCP tools, prompts, and resources
+# ~/.cursor/mcp.json runs: tiger mcp start
+```
+
+Proof screenshot: [`screenshots/tiger-cli-mcp.png`](screenshots/tiger-cli-mcp.png)
